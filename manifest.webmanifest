@@ -1,0 +1,11 @@
+{
+  "name": "Space-Z",
+  "short_name": "Space-Z",
+  "description": "First-person vector drawing and design",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#0b0e14",
+  "theme_color": "#0b0e14",
+  "icons": []
+}
