@@ -83,9 +83,11 @@
       count++;
     }
 
-    if (count === 1) {
+    const total = active.size;
+
+    if (total === 1) {
       rotateGlobe(dx, dy);
-    } else if (count >= 2) {
+    } else if (total >= 2) {
       const ids = Array.from(active.keys());
       const a = active.get(ids[0]);
       const b = active.get(ids[1]);
