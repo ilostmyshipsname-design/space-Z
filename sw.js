@@ -1,4 +1,4 @@
-const CACHE = 'space-z-v2';
+const CACHE = 'space-z-v3';
 const ASSETS = ['./', './index.html', './main.js', './three.min.js', './manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {
@@ -12,5 +12,14 @@ self.addEventListener('activate', (e) => {
 });
 
 self.addEventListener('fetch', (e) => {
-  e.respondWith(caches.match(e.request).then((hit) => hit || fetch(e.request)));
+  if (e.request.method !== 'GET') return;
+  e.respondWith(
+    fetch(e.request)
+      .then((fresh) => {
+        const copy = fresh.clone();
+        caches.open(CACHE).then((c) => c.put(e.request, copy));
+        return fresh;
+      })
+      .catch(() => caches.match(e.request).then((hit) => hit || caches.match('./')))
+  );
 });
