@@ -3,46 +3,48 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#0b0e14">
+<meta name="theme-color" content="#ffffff">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Space-Z</title>
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Space-Z — Globe</title>
 <link rel="manifest" href="manifest.webmanifest">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body { width: 100%; height: 100%; overflow: hidden; background: #0b0e14; touch-action: none; overscroll-behavior: none; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #ffffff; touch-action: none; overscroll-behavior: none; }
   canvas { display: block; }
-  #look {
-    position: fixed; inset: 0; z-index: 1;
-  }
-  #stick {
-    position: fixed; left: 24px; bottom: 24px; z-index: 2;
-    width: 128px; height: 128px; border-radius: 50%;
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.18);
-    touch-action: none;
-  }
-  #stick-knob {
-    position: absolute; left: 50%; top: 50%;
-    width: 52px; height: 52px; border-radius: 50%;
-    background: rgba(255,255,255,0.28);
-    transform: translate(-50%, -50%);
-  }
+  #gestures { position: fixed; inset: 0; z-index: 1; }
   #hint {
-    position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
-    z-index: 2; color: rgba(255,255,255,0.55);
+    position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
+    z-index: 2; color: rgba(0,0,0,0.45);
     font: 13px/1.4 system-ui, sans-serif;
-    background: rgba(0,0,0,0.35);
+    background: rgba(0,0,0,0.05);
     padding: 6px 14px; border-radius: 999px;
     pointer-events: none; transition: opacity 1s;
   }
+  #bar {
+    position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+    z-index: 2; display: flex; gap: 8px;
+  }
+  #bar button {
+    font: 600 13px/1 system-ui, sans-serif;
+    color: #1c2b4a; background: rgba(255,255,255,0.9);
+    border: 1px solid rgba(28,43,74,0.35);
+    border-radius: 999px; padding: 10px 14px;
+  }
+  #bar button.on { background: #1c2b4a; color: #fff; }
 </style>
 </head>
 <body>
-<div id="look"></div>
-<div id="stick"><div id="stick-knob"></div></div>
-<div id="hint">drag anywhere to look &middot; joystick to walk</div>
+<div id="gestures"></div>
+<div id="hint">1 finger: spin &amp; tilt &middot; 2 fingers: pinch zoom, drag pan</div>
+<div id="bar">
+  <button id="b-spin">SPIN</button>
+  <button id="b-tilt">TILT</button>
+  <button id="b-out">&minus;</button>
+  <button id="b-in">+</button>
+  <button id="b-reset">RESET</button>
+</div>
 <script src="three.min.js"></script>
 <script src="main.js"></script>
 </body>

@@ -1,4 +1,4 @@
-const CACHE = 'space-z-v1';
+const CACHE = 'space-z-v2';
 const ASSETS = ['./', './index.html', './main.js', './three.min.js', './manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {
